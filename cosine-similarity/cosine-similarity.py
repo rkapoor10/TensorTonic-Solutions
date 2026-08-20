@@ -14,10 +14,11 @@ def cosine_similarity(a, b):
         raise ValueError('Input not having same length')
     norm_a = np.linalg.norm(a)
     norm_b = np.linalg.norm(b)
+    dot = np.dot(a,b)
 
     if norm_a == 0 or norm_b == 0:
-        return 0
+        return 0.0
     
-    return float(np.dot(a,b)/(np.linalg.norm(a)*np.linalg.norm(b)))
+    return float(dot/(norm_a*norm_b))
     
     pass
